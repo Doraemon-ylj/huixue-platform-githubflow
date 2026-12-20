@@ -56,7 +56,7 @@ def health():
         {
             "status": "ok",
             "service": "huixue-backend",
-            "version": "2.0.1",
+            "version": "2.1.1",
             "time": _now(),
         }
     )
