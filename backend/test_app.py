@@ -35,6 +35,19 @@ def test_list_questions(client):
     assert body["count"] >= 2
 
 
+def test_search_questions(client):
+    resp = client.get("/api/questions/search?keyword=配置")
+    body = resp.get_json()
+    assert resp.status_code == 200
+    assert body["count"] >= 1
+    assert "配置" in body["data"][0]["stem"]
+
+
+def test_search_empty_keyword(client):
+    resp = client.get("/api/questions/search?keyword=")
+    assert resp.get_json()["count"] == 0
+
+
 def test_get_question_not_found(client):
     resp = client.get("/api/questions/999")
     assert resp.status_code == 404
