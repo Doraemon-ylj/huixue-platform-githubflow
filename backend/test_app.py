@@ -14,7 +14,7 @@ def test_health(client):
     resp = client.get("/")
     assert resp.status_code == 200
     assert resp.get_json()["status"] == "ok"
-    assert resp.get_json()["version"] == "2.0.1"
+    assert resp.get_json()["version"] == "2.1.1"
 
 
 def test_empty_score_report(client, monkeypatch):
