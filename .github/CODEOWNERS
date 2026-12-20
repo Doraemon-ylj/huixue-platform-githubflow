@@ -1,0 +1,7 @@
+# 代码负责人：按目录指定四个小组的评审责任人。
+# 格式：路径  负责人（GitHub 账号）
+/web/       @Doraemon-ylj
+/backend/   @Doraemon-ylj
+/mobile/    @Doraemon-ylj
+/ops/       @Doraemon-ylj
+/docs/      @Doraemon-ylj

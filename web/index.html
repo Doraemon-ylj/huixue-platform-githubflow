@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>慧学课程与考试服务平台 v2.0</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <h1>慧学课程与考试服务平台</h1>
+    <span class="version-tag">v2.0</span>
+</header>
+
+<nav class="tabs">
+    <button class="tab active" data-tab="questions">题库管理</button>
+    <button class="tab" data-tab="reports">成绩分析报表</button>
+</nav>
+
+<main>
+    <section id="questions" class="panel active">
+        <h2>题库列表</h2>
+        <table id="question-table">
+            <thead>
+            <tr>
+                <th>编号</th>
+                <th>题型</th>
+                <th>题干</th>
+                <th>模块</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section id="reports" class="panel">
+        <h2>成绩分析报表</h2>
+        <div id="score-summary" class="cards"></div>
+        <table id="score-table">
+            <thead>
+            <tr>
+                <th>学号</th>
+                <th>姓名</th>
+                <th>课程</th>
+                <th>成绩</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+</main>
+
+<footer>配置管理实验项目 · Web 前端组</footer>
+<script src="js/app.js"></script>
+</body>
+</html>

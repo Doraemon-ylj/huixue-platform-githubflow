@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>慧学移动端 v2.0</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f6f8;
+        }
+        header {
+            padding: 16px;
+            background: #1f6feb;
+            color: #fff;
+            font-size: 18px;
+        }
+        .item {
+            margin: 12px;
+            padding: 14px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #e8f1ff;
+            color: #1f6feb;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        .stem {
+            margin-top: 8px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+<header>慧学 · 移动题库</header>
+<div id="list"></div>
+<script>
+    const MOBILE_TYPE_LABELS = {single: '单选题', multiple: '多选题', judge: '判断题'};
+    fetch('http://127.0.0.1:5000/api/mobile/questions')
+        .then(r => r.json())
+        .then(body => {
+            document.getElementById('list').innerHTML = body.data.map(q => `
+                <div class="item">
+                    <span class="tag">${MOBILE_TYPE_LABELS[q.type] || q.type}</span>
+                    <div class="stem">${q.stem}</div>
+                </div>
+            `).join('');
+        })
+        .catch(err => console.error(err));
+</script>
+</body>
+</html>
