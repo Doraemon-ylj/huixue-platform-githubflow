@@ -72,6 +72,16 @@ def list_questions():
     return jsonify({"count": len(data), "data": data})
 
 
+@app.get("/api/questions/search")
+def search_questions():
+    """按题干关键词模糊搜索题目，关键词为空时返回空结果。"""
+    keyword = request.args.get("keyword", "").strip()
+    if not keyword:
+        return jsonify({"keyword": "", "count": 0, "data": []})
+    matched = [q for q in QUESTIONS if keyword in q["stem"]]
+    return jsonify({"keyword": keyword, "count": len(matched), "data": matched})
+
+
 @app.get("/api/questions/<int:question_id>")
 def get_question(question_id):
     """按主键获取单道题目。"""
